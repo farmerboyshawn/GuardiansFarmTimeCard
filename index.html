@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#183c32" />
+    <meta name="description" content="Track weekly work shifts and estimate gross pay." />
+
+    <!-- Link to the Web App Manifest (Used by Android & Modern browsers) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <!-- Home Screen Icon (must be a non-transparent PNG, 180x180px) -->
+    <link rel="icon" href="./icons/guardian-farm-192.png" type="image/png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" type="image/png">
+
+    <!-- Apple iOS Status Bar Styling (default, black, or black-translucent) --> 
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- Apple iOS Status Bar Styling (devauld, black or black-translucent) -->
+    <meta name = "apple-mobile-web-app-stats-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Guardians Farm Time Card">
+
+    <!-- Theme color for browser UI -->
+    <!-- <meta name="theme-color" content="#000000"> -->
+    
+    <title>Guardian's Farm Time Card</title>
+    <script type="module" crossorigin src="./app.js"></script>
+    <link rel="stylesheet" crossorigin href="./styles.css">
+  </head>
+  <body>
+    <main id="app" class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Guardian's Farm Timecard home">
+          <img
+            class="brand-logo"
+            src="./guardians-farm-logo.jpg"
+            alt="Guardian's Farm"
+          />
+          <span>Guardian's Farm <strong>Timecard</strong></span>
+        </a>
+        <div class="topbar-actions">
+          <button id="share-button" class="share-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 16V4m0 0L8 8m4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"
+              />
+            </svg>
+            Share PDF
+          </button>
+          <button
+            id="install-button"
+            class="install-button"
+            type="button"
+            hidden
+          >
+            Install app
+          </button>
+        </div>
+      </header>
+
+      <div
+        id="storage-warning"
+        class="notice notice-error"
+        role="status"
+        hidden
+      ></div>
+      <div
+        id="toast"
+        class="toast"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <section class="page-heading">
+        <p class="eyebrow">WEEKLY PAY TRACKER</p>
+      </section>
+
+      <div class="settings-area">
+        <section class="settings-card" aria-label="Timecard details">
+          <label class="field">
+            <span>Your name <small>optional</small></span>
+            <input
+              id="employee-name"
+              type="text"
+              maxlength="60"
+              autocomplete="name"
+              placeholder="Name on timecard"
+            />
+          </label>
+          <label class="field rate-field">
+            <span>Hourly rate <small>USD</small></span>
+            <span class="rate-input"
+              ><span>$</span
+              ><input
+                id="hourly-rate"
+                type="number"
+                min="0"
+                max="10000"
+                step="0.01"
+                inputmode="decimal"
+                aria-label="Hourly pay rate in US dollars"
+            /></span>
+          </label>
+        </section>
+      </div>
+
+      <section class="summary-grid" aria-label="Weekly summary">
+        <article class="summary-card hours-card">
+          <div class="summary-top">
+            <span class="summary-icon"
+              ><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M12 7v5l3 2" /></svg></span
+            ><span class="summary-label">TOTAL TIME</span>
+          </div>
+          <strong id="total-hours" class="summary-value">0h 00m</strong>
+          <span id="shift-count" class="summary-foot">No shifts yet</span>
+        </article>
+        <article class="summary-card pay-card">
+          <div class="summary-top">
+            <span class="summary-icon"
+              ><svg viewBox="0 0 24 24">
+                <path
+                  d="M12 3v18m5-14.5c0-1.4-1.6-2.5-4-2.5H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6h-4c-2.4 0-4-1.1-4-2.5"
+                /></svg></span
+            ><span class="summary-label">ESTIMATED GROSS PAY</span>
+          </div>
+          <strong id="total-pay" class="summary-value">$0.00</strong>
+          <span id="pay-foot" class="summary-foot"
+            >Straight time · before deductions</span
+          >
+        </article>
+      </section>
+
+      <section class="week-section" aria-labelledby="days-heading">
+        <div class="week-picker" aria-label="Select work week">
+          <button
+            id="previous-week"
+            class="icon-button"
+            type="button"
+            aria-label="Previous week"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <div class="week-label">
+            <span id="week-range"></span>
+            <select id="history-select" aria-label="Open a saved week"></select>
+          </div>
+          <button
+            id="next-week"
+            class="icon-button"
+            type="button"
+            aria-label="Next week"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SUNDAY — SATURDAY</p>
+            <h2 id="days-heading">Shifts this week</h2>
+          </div>
+          <div class="section-actions">
+            <button id="current-week" class="text-button" type="button" hidden>
+              Back to this week
+            </button>
+          </div>
+        </div>
+        <div id="days-list" class="days-list"></div>
+        <p class="calculation-note">
+          Pay is calculated as total shift minutes × hourly rate ÷ 60. An end
+          time earlier than the start is counted as an overnight shift on its
+          start day. No overtime or break deductions are applied.
+        </p>
+      </section>
+      <footer class="footer">
+        <span>Private to this device</span><span>Saved week by week</span>
+      </footer>
+    </main>
+  </body>
+</html>
