@@ -5,8 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#183c32" />
     <meta name="description" content="Track weekly work shifts and estimate gross pay." />
+
+    <!-- Link to the Web App Manifest (Used by Android & Modern browsers) -->
     <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="icon" href="./icons/guardian-farm-192.png" type="image/png" />
+    <!-- Home Screen Icon (must be a non-transparent PNG, 180x180px) -->
+    <link rel="icon" href="./icons/guardian-farm-192.png" type="image/png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png type
     <title>Guardian's Farm Timecard</title>
     <script type="module" crossorigin src="./app.js"></script>
     <link rel="stylesheet" crossorigin href="./styles.css">
@@ -79,6 +83,7 @@
         <p class="calculation-note">Pay is calculated as total shift minutes × hourly rate ÷ 60. An end time earlier than the start is counted as an overnight shift on its start day. No overtime or break deductions are applied.</p>
       </section>
       <footer class="footer"><span>Private to this device</span><span>Saved week by week</span></footer>
-    </main>
+    </main>
+
   </body>
 </html>
