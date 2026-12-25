@@ -1,6 +1,6 @@
 {
-  "name": "Guardian's Farm Time Card",
-  "short_name": "GFTimeCard",
+  "name": "Guardian's Farm Timecard",
+  "short_name": "Timecard",
   "description": "Track weekly work shifts and estimate gross pay.",
   "start_url": "./",
   "scope": "./",
