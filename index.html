@@ -96,6 +96,10 @@
       </section>
       <footer class="footer"><span>Private to this device</span><span>Saved week by week</span></footer>
     </main>
-
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceworker.register('/sw.js');
+    }
+  </script>
   </body>
 </html>
