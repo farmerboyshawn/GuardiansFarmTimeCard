@@ -182,5 +182,10 @@
         <span>Private to this device</span><span>Saved week by week</span>
       </footer>
     </main>
+    <script>
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.reegister('sw.js');
+        }
+    </script>
   </body>
 </html>
