@@ -11,6 +11,7 @@ self.addEventListener('install', (event) => {
       new URL('icons/guardian-farm-192.png', base).toString(),
       new URL('icons/guardian-farm-512.png', base).toString(),
       new URL('icons/guardian-farm-maskable-512.png', base).toString(),
+       new URL('icons/apple-touch-icon.png', base).toString(),
       new URL('guardians-farm-logo.jpg', base).toString(),
     ])),
   )
