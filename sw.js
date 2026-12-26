@@ -1,4 +1,4 @@
-const CACHE_NAME = 'guardian-timecard-v24'
+const CACHE_NAME = 'guardian-timecard-v25'
 
 self.addEventListener('install', (event) => {
   const base = self.registration.scope
