@@ -13,24 +13,33 @@
     />
 
     <!-- Link to the Web App Manifest (Used by Android & Modern browsers) -->
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="manifest" href="./manifest.webmanifest" />
     <!-- Home Screen Icon (must be a non-transparent PNG, 180x180px) -->
-    <link rel="icon" href="/icons/guardian-farm-192.png" type="image/png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" href="./icons/guardian-farm-192.png" type="image/png" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./icons/apple-touch-icon.png"
+      type="image/png"
+    />
 
     <!-- Apple iOS Status Bar Styling (default, black, or black-translucent) -->
+    <!--
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
+  -->
 
     <!-- Apple iOS Status Bar Styling (devauld, black or black-translucent) -->
+    <!--
     <meta name = "apple-mobile-web-app-stats-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Guardians Farm Time Card">
+  -->
     <!-- Theme color for browser UI -->
     <meta name="theme-color" content="#000000" />
 
     <title>Guardian's Farm Time Card</title>
-    <script type="module" crossorigin src="/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/styles.css">
+    <script type="module" crossorigin src="./app.js"></script>
+    <link rel="stylesheet" crossorigin href="./styles.css">
   </head>
   <body>
     <main id="app" class="app-shell">
@@ -38,7 +47,7 @@
         <a class="brand" href="./" aria-label="Guardian's Farm Timecard home">
           <img
             class="brand-logo"
-            src="/guardians-farm-logo.jpg"
+            src="./guardians-farm-logo.jpg"
             alt="Guardian's Farm"
           />
           <span>Guardian's Farm <strong>Timecard</strong></span>
@@ -193,10 +202,5 @@
         </footer>
       </div>
     </main>
-    <script>
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/sw.js');
-      }
-    </script>   
   </body>
 </html>
