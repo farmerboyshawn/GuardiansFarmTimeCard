@@ -64,6 +64,13 @@ select:focus-visible {
   padding: 0 34px 12px;
   overflow: hidden;
 }
+.content-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
 .topbar {
   display: flex;
   flex: 0 0 auto;
@@ -78,6 +85,17 @@ select:focus-visible {
   align-items: center;
   gap: 8px;
   margin-left: 16px;
+}
+.share-action {
+  position: relative;
+  flex: 0 0 auto;
+}
+.share-action .eyebrow {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 5px);
+  margin: 0;
+  white-space: nowrap;
 }
 .brand {
   display: inline-flex;
@@ -115,10 +133,6 @@ select:focus-visible {
   background: #f1f5ef;
 }
 
-.page-heading {
-  flex: 0 0 auto;
-  padding: 10px 0 0;
-}
 .eyebrow {
   margin: 0 0 7px;
   color: #7e8b81;
@@ -205,14 +219,14 @@ h1 em {
 .summary-grid {
   display: grid;
   flex: 0 0 auto;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   margin-top: 10px;
 }
 .summary-card {
   min-width: 0;
-  min-height: 96px;
-  padding: 12px 21px 10px;
+  min-height: 88px;
+  padding: 7px 16px 6px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--paper);
@@ -230,8 +244,8 @@ h1 em {
 }
 .summary-icon {
   display: grid;
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   place-items: center;
   border-radius: 8px;
   color: #4f715c;
@@ -261,19 +275,19 @@ h1 em {
 }
 .summary-value {
   display: block;
-  margin-top: 8px;
+  margin-top: 4px;
   font-variant-numeric: tabular-nums;
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 650;
   letter-spacing: -0.8px;
 }
 .summary-foot {
   display: block;
-  min-height: 15px;
-  margin-top: 4px;
+  min-height: 0;
+  margin-top: 2px;
   color: #8a948c;
-  font-size: 10px;
-  line-height: 1.4;
+  font-size: 9px;
+  line-height: 1.2;
 }
 .pay-card .summary-foot {
   color: #c0d0c3;
@@ -386,10 +400,8 @@ h1 em {
   min-height: 0;
   margin-top: 10px;
 }
-.week-section > .week-picker {
-  align-self: flex-start;
-  flex: 0 0 auto;
-  margin: 0 0 8px;
+.content-scroll > .week-picker {
+  margin-top: 8px;
 }
 .section-heading {
   display: flex;
@@ -434,9 +446,6 @@ h2 {
   gap: 9px;
   min-height: 0;
   padding: 1px 5px 5px 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-gutter: stable;
 }
 .empty-week {
   margin: 0;
@@ -674,27 +683,25 @@ h2 {
     padding: 0 10px;
     font-size: 10px;
   }
-  .page-heading {
-    padding-top: 7px;
-  }
   .summary-grid {
+    grid-template-columns: 1fr 1fr;
     gap: 9px;
     margin-top: 8px;
   }
   .summary-card {
-    min-height: 76px;
-    padding: 9px 13px 8px;
+    min-height: 80px;
+    padding: 6px 12px 5px;
   }
   .summary-label {
     font-size: 8px;
     letter-spacing: 0.4px;
   }
   .summary-value {
-    margin-top: 6px;
-    font-size: clamp(22px, 7vw, 28px);
+    margin-top: 3px;
+    font-size: clamp(22px, 6vw, 25px);
   }
   .summary-foot {
-    font-size: 9px;
+    font-size: 8px;
   }
   .settings-area {
     margin-top: 6px;
@@ -710,16 +717,6 @@ h2 {
   }
   .week-section {
     margin-top: 8px;
-  }
-  .week-section > .week-picker {
-    padding: 4px;
-  }
-  .week-section .icon-button {
-    width: 30px;
-    height: 30px;
-  }
-  .week-section .week-label {
-    min-width: 112px;
   }
   h2 {
     font-size: 21px;
@@ -767,10 +764,14 @@ h2 {
     padding-left: 12px;
   }
   .summary-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
   }
   .summary-card {
-    min-height: 88px;
+    min-height: 76px;
+    padding: 5px 12px 4px;
+  }
+  .summary-value {
+    margin-top: 2px;
   }
   .shift-row {
     grid-template-columns: 38px minmax(78px, 1fr) 12px minmax(78px, 1fr) 27px;
